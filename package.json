@@ -1,0 +1,57 @@
+{
+  "name": "school-management-system",
+  "version": "1.0.0",
+  "description": "Luxury Glassmorphic School Management System using Electron and SQLite",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "postinstall": "electron-builder install-app-deps",
+    "dist": "cross-env npm_config_napi_build_version=6 electron-builder"
+  },
+  "keywords": [
+    "school",
+    "management",
+    "electron",
+    "sqlite"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "papaparse": "^5.4.1",
+    "sqlite3": "^5.1.7",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "electron": "^28.2.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.luxury.schoolmanager",
+    "productName": "SchoolManager",
+    "npmRebuild": true,
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "runAfterFinish": true
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "db/**/*",
+      "src/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ]
+  }
+}
